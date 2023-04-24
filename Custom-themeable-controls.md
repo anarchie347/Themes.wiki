@@ -41,6 +41,16 @@ The below is for the themeImage example above
 public static Action<ThemeableButton, Image>? ThemeImagePropertyToEdit { get { return (ctrl, value) => ctrl.BackgroundImage = value; } }
 ```
 
+The themeable control must also implement the `ThemeChangedEvent`. This can be done with the code below. It should not need changing between implementations
+```
+public event ThemeChangedEventHandler ThemeChanged = delegate { };
+public void OnThemeChange(Theme oldTheme, Theme newTheme)
+{
+        ThemeChangedEventArgs tcev = new(oldTheme, newTheme);
+        ThemeChanged?.Invoke(this, tcev);
+}
+```
+
 The `ThemeableForm` will use reflection to get all of these properties so (other than the private backing field for the theme property) the names must match the specifieed naming. They must all begin with `Theme` and the `Action<>` property must be named after one of the other themeable properties and end in `PropertyToEdit`
 
 The custom themeable controls must **NOT** have any properties that begin with `Theme` unles they are to be used by the ThemeableControl
