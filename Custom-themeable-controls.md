@@ -14,7 +14,7 @@ replace `base.BackgroundImage` with whatever you want the property to edit
 
 This example is for setting the Background Image of a control (it is from the ThemeableButton class)
 
-```
+```csharp
 private Func<Image>? themeImage = null;
 public Func<Image>? ThemeImage
 		{
@@ -37,12 +37,12 @@ The second type is the type of the property the themeable property edits, in thi
 This property must be named <ThemeablePropertyName>PropertyToEdit
 
 The below is for the themeImage example above
-```
+```csharp
 public static Action<ThemeableButton, Image>? ThemeImagePropertyToEdit { get { return (ctrl, value) => ctrl.BackgroundImage = value; } }
 ```
 
 The themeable control must also implement the `ThemeChangedEvent`. This can be done with the code below. It should not need changing between implementations
-```
+```csharp
 public event ThemeChangedEventHandler ThemeChanged = delegate { };
 public void OnThemeChange(Theme oldTheme, Theme newTheme)
 {
