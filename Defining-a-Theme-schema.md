@@ -11,6 +11,6 @@ If you want your project to have a more complex theme that uses more colors and 
 The properties should have `{get; init;}` as their accessors, and should have a default value e.g. `null`.
 
 Example
-```
+```csharp
 public Color[] PlayerColors {get; init;} = Array.Empty<Color>();
 ```
