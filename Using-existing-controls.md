@@ -9,7 +9,7 @@ When settings the properties using lambda expressions that reference wherever th
 
 For example (This code is written inside the instance of ThemeableForm<>)
 
-```
+```csharp
 ThemeableButton btn = new ThemeableButton();
 btn.ThemeForeColor = () => this.CurrentTheme.PrimaryColor
 btn.ThemeBackColor = () => this.CurrentTheme.SecondaryColor
