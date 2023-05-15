@@ -7,7 +7,7 @@ You should create a static class containing instances of your Theme schema (or t
 Properties in a Theme schema should all be `init` only setters, so the instances of the schema must be initialised.
 
 Example (using the default Schema)
-```
+```csharp
 public staic class MyThemes
   public static readonly Anarchie.Themes.Theme Dark = new() {
     PrimaryColor = Color.DarkGray,
